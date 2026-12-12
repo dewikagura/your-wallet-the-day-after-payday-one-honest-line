@@ -8,17 +8,22 @@ bytes on every run.
 
 import os
 
-ENTRY = "Payday hit at midnight; by 12:04 the electric bill, the phone plan, and the gym my owner never visits had emptied me while he slept — I never got to feel rich, I just held the door for the robbers."
+ENTRY_PARTS = [
+    "Payday hit at midnight; by 12:04 the electric bill, the phone plan, ",
+    "and the gym my owner never visits had emptied me while he slept ",
+    "— I never got to feel rich, I just held the door for the robbers.",
+]
+ENTRY = "".join(ENTRY_PARTS)
 
-# Written with no trailing newline: the file holds exactly the 197-character
+OUTPUT_PATH = "/output/entry.txt"
+
+# No trailing newline: the file holds exactly the 197-character
 # (199-byte) line the gate counts, nothing else.
 
 
 def main():
-    out_dir = "/output"
-    os.makedirs(out_dir, exist_ok=True)
-    path = os.path.join(out_dir, "entry.txt")
-    with open(path, "w", encoding="utf-8", newline="\n") as f:
+    os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
+    with open(OUTPUT_PATH, "w", encoding="utf-8", newline="\n") as f:
         f.write(ENTRY)
 
 
